@@ -146,8 +146,8 @@ python3 tools/quantum_assist_reproduce.py --fresh \
   --output artifacts/assist-fresh
 ```
 
-Local validation: 93 Python tests ran with 7 optional-environment skips in the
-standard environment; all 13 solver/SDK tests passed in the isolated SDK
+Local validation: 94 Python tests ran with 7 optional-environment skips in the
+standard environment; all 14 solver/SDK tests passed in the isolated SDK
 environment. Fresh extraction and offline replay both passed 3/3 cases.
 
 Offline replay regenerates QUBO costs/circuit probabilities and independently
@@ -164,3 +164,16 @@ claim for this tiny instance. Moving toward quality requires a real recovery
 ambiguity, an independently verified candidate application, classical baselines,
 and a frozen development/evaluation split before scoring. Lower QUBO energy or
 fewer temporary slots alone cannot establish decompilation correctness.
+
+
+[Linux offline CI job 121055240900](https://github.com/fission-systems/fission-research/actions/runs/40155274362/job/121055240900)
+passed at `111943385ec0736467897843fdc16a12831fd156`, replaying all three
+captured problems, independent SDK circuits and all hardware shots with no new
+QPU submission. The initial Linux revision ran 13 SDK tests; a subsequent local
+regression adds a dead-definition overwrite check (14 SDK tests). Dead temporary
+writes must interfere with every value live afterward, even when the new value
+has no uses. None of the frozen cohorts has a dead selected definition, so this
+correction changes no captured QUBO, probability, sample count or hardware result.
+SDK instance identity is also checked explicitly before each free-plan admission.
+The parsed Linux report and job metadata are retained alongside the local data.
+This confirms that job, not the entire multi-job research workflow.

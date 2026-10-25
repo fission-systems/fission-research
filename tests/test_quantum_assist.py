@@ -41,6 +41,16 @@ class AssistTests(unittest.TestCase):
         self.assertEqual(p["affinities"], [[1, 2]])
         self.assertTrue(qa.verify(p, 0))
 
+    def test_dead_definition_cannot_overwrite_a_live_slot(self):
+        prompt = PROMPT.replace("%2:8=IntAdd(%0,#2:8)", "%2:8=Copy(#9:8)").replace(
+            "%3:8=IntAdd(%1,%2)", "%3:8=Copy(%1)"
+        )
+        p = qa.extract_problem(prompt)
+        self.assertIn([1, 2], p["interference"])
+        self.assertFalse(qa.verify(p, 0))
+        self.assertTrue(qa.verify(p, 1))
+        self.assertGreater(qa.energy(p, 0), qa.energy(p, 1))
+
     def test_partial_register_liveins_and_strict_stream(self):
         p = qa.extract_problem(PROMPT.replace("%0:8=livein(r30)", "%0:7=livein(r30)"))
         self.assertEqual(len(p["values"]), 2)

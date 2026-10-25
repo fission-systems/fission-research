@@ -1011,3 +1011,12 @@ before/after/delta are null. Source variable identity/types, general allocation,
 CFG/ABI recovery and real-project validation remain open. A measured recovery
 ambiguity and verified candidate application are required before claiming any
 quality improvement. No native Fission or Forge source dependency was added.
+
+
+The pinned [Linux offline QPU-assist job](https://github.com/fission-systems/fission-research/actions/runs/40155274362/job/121055240900)
+passed at `1119433`, replaying all three frozen problems and the 1,024 real shots
+without another submission. Local validation now includes 94 Python tests
+(seven optional-environment skips), 14/14 solver tests in the SDK environment,
+and the complete fresh/existing-CLI plus frozen replay. A dead-output liveness
+regression and explicit active-instance checks strengthen the generic boundary;
+no captured problem or hardware observation changed.

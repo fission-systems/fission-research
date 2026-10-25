@@ -264,6 +264,8 @@ def submit(args):
             "receipt already exists; collect/inspect prior job instead of resubmitting"
         )
     service, crn = connect(args)
+    if service.active_instance() != crn:
+        raise ValueError("active SDK instance differs from explicitly selected account")
     account = admit_account(
         service.instances(), crn, service.usage(), m["max_execution_seconds"]
     )
@@ -280,6 +282,8 @@ def submit(args):
         circuit, backend=backend, optimization_level=1, seed_transpiler=2510
     )
     # Recheck allowance immediately before creating the one-shot receipt.
+    if service.active_instance() != crn:
+        raise ValueError("active SDK instance differs from explicitly selected account")
     account = admit_account(
         service.instances(), crn, service.usage(), m["max_execution_seconds"]
     )

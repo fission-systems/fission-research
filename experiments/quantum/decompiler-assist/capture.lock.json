@@ -1,7 +1,7 @@
 {
   "schema": "fission.quantum-assist.capture.v1",
   "files": {
-    "README.md": "3da8086cd4d3deecbc59bf3b99f28998e01ef5a166a1a0fe18908987cf44e463",
+    "README.md": "6ce17f716bd6a51300d64ef4aa84e5fa4cf80d0a96efa9cba0e9921db9a6a348",
     "capture/qa_arithmetic/ibm/circuit.qpy": "69cd994fbae5931ae2a52a0df63e016575702beadede831c0407ac7396826dd7",
     "capture/qa_arithmetic/ibm/manifest.json": "6f9a3afe0c82537b7689a8705e02f09efb33cbb14907be5c12fcb5f5066cfe24",
     "capture/qa_arithmetic/ibm/problem.json": "ee1e42639d18fb5547d00ded6cc8efa84524c5d5373beaff2882cb8f49ee4ec4",
@@ -38,6 +38,8 @@
     "hardware/physical.qpy": "35f813085b1700ae3d0539824ee41588b7083fdc8d7e49134187fc3808b9ede7",
     "hardware/receipt.json": "daa9e58e3ec5456a720b94e2e3a13431eaaafcf325d49d8ff000e84f37baa318",
     "hardware/result.json": "e0113a31e578ea1ddc709e95f6a56296c624393343e7672c1f7592aca019d673",
+    "offline-ci.json": "901971494178a99bcb5fc818155b6ec75e366e04b4c17a3a34c620b4f2ea731b",
+    "offline-replay-linux.json": "d03244b07c150d2572ef84969008aaaf0e1ab8a5ccfd7d9ce8d4ed02d55a6b56",
     "offline-replay-local.json": "3caded55a46a180c6d6583175ec6c68becdc16f46fbe8792c1261cad7138fa02"
   }
 }

@@ -104,8 +104,12 @@ def extract_problem(prompt, width=8):
             v["id"] for v in selected if v["definition"] < position <= v["last_use"]
         ]
         after = [
-            v["id"] for v in selected if v["definition"] <= position < v["last_use"]
+            v["id"]
+            for v in selected
+            if v["definition"] <= position < v["last_use"]
+            or v["definition"] == position
         ]
+        # Even a dead output writes its slot and must not clobber live values.
         for live in (before, after):
             conflicts.update(
                 tuple(sorted(pair)) for pair in itertools.combinations(live, 2)
@@ -185,7 +189,11 @@ def validate_problem(p):
     for i in range(len(p["statements"])):
         for live in (
             [v["id"] for v in values if v["definition"] < i <= v["last_use"]],
-            [v["id"] for v in values if v["definition"] <= i < v["last_use"]],
+            [
+                v["id"]
+                for v in values
+                if v["definition"] <= i < v["last_use"] or v["definition"] == i
+            ],
         ):
             expected.update(tuple(sorted(e)) for e in itertools.combinations(live, 2))
     if expected != {tuple(e) for e in p["interference"]}:
