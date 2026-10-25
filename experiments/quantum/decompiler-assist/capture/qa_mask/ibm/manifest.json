@@ -1,0 +1,24 @@
+{
+  "schema": "fission.quantum-assist.ibm.v1",
+  "files": {
+    "problem.json": "489c216d5362c87098f58a7d5cd460de4be0f9e1af0405b1558ab132eec79a4b",
+    "solution.json": "af7615fe60e734783a3e51f60d04b6624d3b097813f3df6bc576b9d340de57ad",
+    "circuit.qpy": "7611831303ea6765a0c0dcf18fc9faef293ddaea1fc3ba959cc67915f7be6bbe"
+  },
+  "problem_sha256": "87729e44fd853ea41630978be0db95be7565cc10efe3f7e23f489993dd068601",
+  "qubits": 2,
+  "shots": 1024,
+  "max_execution_seconds": 60,
+  "qiskit": "2.6.0",
+  "qiskit_ibm_runtime": "0.50.0",
+  "statevector_max_error": 5.551115123125783e-17,
+  "logical_operations": {
+    "h": 2,
+    "rx": 2,
+    "measure": 2,
+    "barrier": 1
+  },
+  "submitted": false,
+  "dry_run_used": false,
+  "scope": "candidate sampling; not a DecBench score or equivalence proof"
+}

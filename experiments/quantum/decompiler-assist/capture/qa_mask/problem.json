@@ -1,0 +1,291 @@
+{
+  "schema": "fission.quantum-assist.two-slot.v1",
+  "width_bytes": 8,
+  "values": [
+    {
+      "id": 4,
+      "bytes": 8,
+      "definition": 4,
+      "last_use": 6,
+      "register": null,
+      "entry": false,
+      "copy": null
+    },
+    {
+      "id": 6,
+      "bytes": 8,
+      "definition": 6,
+      "last_use": 7,
+      "register": null,
+      "entry": false,
+      "copy": null
+    }
+  ],
+  "statements": [
+    {
+      "output": 0,
+      "uses": []
+    },
+    {
+      "output": 1,
+      "uses": [
+        0
+      ]
+    },
+    {
+      "output": 2,
+      "uses": [
+        1
+      ]
+    },
+    {
+      "output": 3,
+      "uses": []
+    },
+    {
+      "output": 4,
+      "uses": [
+        0,
+        3
+      ]
+    },
+    {
+      "output": 5,
+      "uses": []
+    },
+    {
+      "output": 6,
+      "uses": [
+        5,
+        4
+      ]
+    },
+    {
+      "output": 7,
+      "uses": [
+        6
+      ]
+    },
+    {
+      "output": 8,
+      "uses": [
+        7
+      ]
+    },
+    {
+      "output": 9,
+      "uses": [
+        5
+      ]
+    },
+    {
+      "output": 10,
+      "uses": [
+        9
+      ]
+    },
+    {
+      "output": 11,
+      "uses": []
+    },
+    {
+      "output": 12,
+      "uses": []
+    },
+    {
+      "output": 13,
+      "uses": [
+        10
+      ]
+    },
+    {
+      "output": 14,
+      "uses": [
+        13
+      ]
+    },
+    {
+      "output": 15,
+      "uses": [
+        14
+      ]
+    },
+    {
+      "output": 16,
+      "uses": [
+        14
+      ]
+    },
+    {
+      "output": 17,
+      "uses": [
+        14
+      ]
+    },
+    {
+      "output": 18,
+      "uses": [
+        17
+      ]
+    },
+    {
+      "output": 19,
+      "uses": [
+        18
+      ]
+    },
+    {
+      "output": 20,
+      "uses": [
+        19
+      ]
+    },
+    {
+      "output": 21,
+      "uses": [
+        14,
+        2
+      ]
+    },
+    {
+      "output": 22,
+      "uses": [
+        14,
+        2
+      ]
+    },
+    {
+      "output": 23,
+      "uses": [
+        14,
+        2
+      ]
+    },
+    {
+      "output": 24,
+      "uses": [
+        23
+      ]
+    },
+    {
+      "output": 25,
+      "uses": [
+        24
+      ]
+    },
+    {
+      "output": 26,
+      "uses": [
+        24
+      ]
+    },
+    {
+      "output": 27,
+      "uses": [
+        24
+      ]
+    },
+    {
+      "output": 28,
+      "uses": [
+        27
+      ]
+    },
+    {
+      "output": 29,
+      "uses": [
+        28
+      ]
+    },
+    {
+      "output": 30,
+      "uses": [
+        29
+      ]
+    },
+    {
+      "output": 31,
+      "uses": []
+    },
+    {
+      "output": 32,
+      "uses": []
+    },
+    {
+      "output": 33,
+      "uses": [
+        8,
+        24
+      ]
+    },
+    {
+      "output": 34,
+      "uses": [
+        33
+      ]
+    },
+    {
+      "output": 35,
+      "uses": [
+        34
+      ]
+    },
+    {
+      "output": 36,
+      "uses": [
+        34
+      ]
+    },
+    {
+      "output": 37,
+      "uses": [
+        34
+      ]
+    },
+    {
+      "output": 38,
+      "uses": [
+        37
+      ]
+    },
+    {
+      "output": 39,
+      "uses": [
+        38
+      ]
+    },
+    {
+      "output": 40,
+      "uses": [
+        39
+      ]
+    },
+    {
+      "output": 41,
+      "uses": []
+    },
+    {
+      "output": 42,
+      "uses": [
+        41
+      ]
+    },
+    {
+      "output": 43,
+      "uses": [
+        41
+      ]
+    },
+    {
+      "output": null,
+      "uses": [
+        42
+      ]
+    }
+  ],
+  "interference": [],
+  "affinities": [],
+  "penalty": 1,
+  "prompt_sha256": "237fe5aa21f775b0e6915e87e820a2a60b08eab603bee46930891f618eb4705d",
+  "scope": "anonymous temporary two-slot bitvector allocation; architectural/entry values fixed; not source variable/type recovery"
+}

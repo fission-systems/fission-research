@@ -1,0 +1,13 @@
+{
+  "representation": "pcode-plus-ssa-v0",
+  "prompt": "pcode-plus-ssa-v0 x86_64 le ptr8 ram_word1\nblock0 effect0\ninsn0\n%0:1=livein(r38)\n%1:4=IntZExt(%0) @r8\n%2:8=IntZExt(%1) @r8\ninsn1\n%3:7=livein(r39)\n%4:8=IntMult(le(%0,%3),#1:8)\n%5:8=livein(r30)\n%6:8=IntAdd(%5,%4)\n%7:4=SubPiece(%6,#0:4) @r0\n%8:8=IntZExt(%7) @r0\ninsn2\n%9:4=Copy(%5[0:4]) @r10\n%10:8=IntZExt(%9) @r10\ninsn3\n%11:1=Copy(#0:1) @r200\n%12:1=Copy(#0:1) @r20b\n%13:4=IntOr(%10[0:4],#11:4) @r10\n%14:8=IntZExt(%13) @r10\n%15:1=IntSLess(%14[0:4],#0:4) @r207\n%16:1=IntEqual(%14[0:4],#0:4) @r206\n%17:4=IntAnd(%14[0:4],#ff:4)\n%18:1=PopCount(%17)\n%19:1=IntAnd(%18,#1:1)\n%20:1=IntEqual(%19,#0:1) @r202\ninsn4\n%21:1=IntCarry(%14[0:4],%2[0:4]) @r200\n%22:1=IntSCarry(%14[0:4],%2[0:4]) @r20b\n%23:4=IntAdd(%14[0:4],%2[0:4]) @r10\n%24:8=IntZExt(%23) @r10\n%25:1=IntSLess(%24[0:4],#0:4) @r207\n%26:1=IntEqual(%24[0:4],#0:4) @r206\n%27:4=IntAnd(%24[0:4],#ff:4)\n%28:1=PopCount(%27)\n%29:1=IntAnd(%28,#1:1)\n%30:1=IntEqual(%29,#0:1) @r202\ninsn5\n%31:1=Copy(#0:1) @r200\n%32:1=Copy(#0:1) @r20b\n%33:4=IntXor(%8[0:4],%24[0:4]) @r0\n%34:8=IntZExt(%33) @r0\n%35:1=IntSLess(%34[0:4],#0:4) @r207\n%36:1=IntEqual(%34[0:4],#0:4) @r206\n%37:4=IntAnd(%34[0:4],#ff:4)\n%38:1=PopCount(%37)\n%39:1=IntAnd(%38,#1:1)\n%40:1=IntEqual(%39,#0:1) @r202\ninsn6\n%41:8=livein(r20)\n%42:8=Load(#3:8,%41) !read_ram_may_trap e0->e1 @r288\n%43:8=IntAdd(%41,#8:8) @r20\nReturn(%42) !return e1->e2\n",
+  "prompt_sha256": "237fe5aa21f775b0e6915e87e820a2a60b08eab603bee46930891f618eb4705d",
+  "raw_canonical_sha256": "47c9298d3eb4c175b304b202c144f3aeb58a87862587218ebb0b1498c23929b0",
+  "operations": 41,
+  "instructions": 7,
+  "ssa_values": 44,
+  "effect_steps": 2,
+  "blocks": 1,
+  "phis": 0,
+  "opaque_calls": 0
+}

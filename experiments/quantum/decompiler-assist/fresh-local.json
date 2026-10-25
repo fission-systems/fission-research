@@ -1,0 +1,274 @@
+{
+  "mode": "fresh-existing-Fission-cli",
+  "hardware_submitted": false,
+  "network_requests_by_solver": 0,
+  "source_labels_read_by_solver": false,
+  "dwarf_read_by_solver": false,
+  "decbench": {
+    "evaluated": false,
+    "before": null,
+    "after": null,
+    "delta": null
+  },
+  "cases": [
+    {
+      "id": "qa_arithmetic",
+      "status": "passed",
+      "binary_decisions": 6,
+      "interference_edges": 2,
+      "affinities": 0,
+      "problem_sha256": "7dd3782352c52c3ee3522503cdb17edbe28da01027d1e0a5db442517a1482f4b",
+      "fission_origin": {
+        "fission_commit": "f714ffdf656fbc25993a4e6ffb038bb851ac6ba5",
+        "fission_cli_sha256": "6e21288510bafdece7ca01b0230f1d9604c47b48c0f1ab400f0b8b9ac6b310b9",
+        "forge_sha256": "64f1656eef03ea8c138dd4bc2c45ea5ecc1d254c724682c30edf42e28ee824b3",
+        "binary_sha256": "e20eedb65cee9728cff8d88bce7e647f1ebb869d4cb55471bc1530e8169990e0",
+        "address": "0x1260",
+        "raw_sha256": "7b66236769dc5271ca96f9f75b9d967ec8980a742fa659d83f29987fb7640934",
+        "profile_sha256": "fa6ee43ef5b9789f84993ca925cc7ac81e1b23d8257f4ab6b1260fb8d81e89a3",
+        "source_labels_read": false,
+        "dwarf_read_by_solver": false
+      },
+      "exact": {
+        "best_mask": 20,
+        "best_energy": 0,
+        "feasible_assignments": 16,
+        "seconds": 0.00015891599468886852
+      },
+      "qaoa": {
+        "layers": 1,
+        "gamma": 3.141592653589793,
+        "beta": 1.1780972450961724,
+        "normalization": 2,
+        "parameter_selection": "fixed 16-point grid using exact classical statevector expectation; no QPU speedup claimed",
+        "seconds_including_grid": 0.0032570830080658197
+      },
+      "simulator": {
+        "backend": "stdlib-statevector-qaoa",
+        "shots": 1024,
+        "valid_shots": 1024,
+        "valid_fraction": 1.0,
+        "best_mask": 20,
+        "best_energy": 0,
+        "verified": true
+      },
+      "random": {
+        "backend": "uniform-random",
+        "shots": 1024,
+        "valid_shots": 250,
+        "valid_fraction": 0.244140625,
+        "best_mask": 20,
+        "best_energy": 0,
+        "verified": true
+      },
+      "sdk_circuit_check": {
+        "schema": "fission.quantum-assist.ibm.v1",
+        "files": {
+          "problem.json": "ee1e42639d18fb5547d00ded6cc8efa84524c5d5373beaff2882cb8f49ee4ec4",
+          "solution.json": "d02c115ddcb3a7963c43ff34199545dea8c58ee4b41ea0101893277f1b44e8e6",
+          "circuit.qpy": "69cd994fbae5931ae2a52a0df63e016575702beadede831c0407ac7396826dd7"
+        },
+        "problem_sha256": "7dd3782352c52c3ee3522503cdb17edbe28da01027d1e0a5db442517a1482f4b",
+        "qubits": 6,
+        "shots": 1024,
+        "max_execution_seconds": 60,
+        "qiskit": "2.6.0",
+        "qiskit_ibm_runtime": "0.50.0",
+        "statevector_max_error": 5.551115123125783e-17,
+        "logical_operations": {
+          "h": 6,
+          "rx": 6,
+          "measure": 6,
+          "cx": 4,
+          "rz": 2,
+          "barrier": 1
+        },
+        "submitted": false,
+        "dry_run_used": false,
+        "scope": "candidate sampling; not a DecBench score or equivalence proof"
+      },
+      "wall_seconds": 1.269685999955982
+    },
+    {
+      "id": "qa_mask",
+      "status": "passed",
+      "binary_decisions": 2,
+      "interference_edges": 0,
+      "affinities": 0,
+      "problem_sha256": "87729e44fd853ea41630978be0db95be7565cc10efe3f7e23f489993dd068601",
+      "fission_origin": {
+        "fission_commit": "f714ffdf656fbc25993a4e6ffb038bb851ac6ba5",
+        "fission_cli_sha256": "6e21288510bafdece7ca01b0230f1d9604c47b48c0f1ab400f0b8b9ac6b310b9",
+        "forge_sha256": "64f1656eef03ea8c138dd4bc2c45ea5ecc1d254c724682c30edf42e28ee824b3",
+        "binary_sha256": "e20eedb65cee9728cff8d88bce7e647f1ebb869d4cb55471bc1530e8169990e0",
+        "address": "0x1270",
+        "raw_sha256": "9d3da81f8f95e728e9274883801137dab424ba85cd0c2801b4c4086e96bd6f78",
+        "profile_sha256": "fa6ee43ef5b9789f84993ca925cc7ac81e1b23d8257f4ab6b1260fb8d81e89a3",
+        "source_labels_read": false,
+        "dwarf_read_by_solver": false
+      },
+      "exact": {
+        "best_mask": 0,
+        "best_energy": 0,
+        "feasible_assignments": 4,
+        "seconds": 2.1416926756501198e-05
+      },
+      "qaoa": {
+        "layers": 1,
+        "gamma": 0.7853981633974483,
+        "beta": 0.19634954084936207,
+        "normalization": 1,
+        "parameter_selection": "fixed 16-point grid using exact classical statevector expectation; no QPU speedup claimed",
+        "seconds_including_grid": 0.0004654999356716871
+      },
+      "simulator": {
+        "backend": "stdlib-statevector-qaoa",
+        "shots": 1024,
+        "valid_shots": 1024,
+        "valid_fraction": 1.0,
+        "best_mask": 0,
+        "best_energy": 0,
+        "verified": true
+      },
+      "random": {
+        "backend": "uniform-random",
+        "shots": 1024,
+        "valid_shots": 1024,
+        "valid_fraction": 1.0,
+        "best_mask": 0,
+        "best_energy": 0,
+        "verified": true
+      },
+      "sdk_circuit_check": {
+        "schema": "fission.quantum-assist.ibm.v1",
+        "files": {
+          "problem.json": "489c216d5362c87098f58a7d5cd460de4be0f9e1af0405b1558ab132eec79a4b",
+          "solution.json": "af7615fe60e734783a3e51f60d04b6624d3b097813f3df6bc576b9d340de57ad",
+          "circuit.qpy": "7611831303ea6765a0c0dcf18fc9faef293ddaea1fc3ba959cc67915f7be6bbe"
+        },
+        "problem_sha256": "87729e44fd853ea41630978be0db95be7565cc10efe3f7e23f489993dd068601",
+        "qubits": 2,
+        "shots": 1024,
+        "max_execution_seconds": 60,
+        "qiskit": "2.6.0",
+        "qiskit_ibm_runtime": "0.50.0",
+        "statevector_max_error": 5.551115123125783e-17,
+        "logical_operations": {
+          "h": 2,
+          "rx": 2,
+          "measure": 2,
+          "barrier": 1
+        },
+        "submitted": false,
+        "dry_run_used": false,
+        "scope": "candidate sampling; not a DecBench score or equivalence proof"
+      },
+      "wall_seconds": 0.8100724169053137
+    },
+    {
+      "id": "qa_shift",
+      "status": "passed",
+      "binary_decisions": 4,
+      "interference_edges": 0,
+      "affinities": 0,
+      "problem_sha256": "94187dbfd92ebb2c16537bac5d3ec744150cb3a58b2004982feb85c1e8d3ee8d",
+      "fission_origin": {
+        "fission_commit": "f714ffdf656fbc25993a4e6ffb038bb851ac6ba5",
+        "fission_cli_sha256": "6e21288510bafdece7ca01b0230f1d9604c47b48c0f1ab400f0b8b9ac6b310b9",
+        "forge_sha256": "64f1656eef03ea8c138dd4bc2c45ea5ecc1d254c724682c30edf42e28ee824b3",
+        "binary_sha256": "e20eedb65cee9728cff8d88bce7e647f1ebb869d4cb55471bc1530e8169990e0",
+        "address": "0x1290",
+        "raw_sha256": "3656d7bb65bf852f975e7a8545464970b13d8a508a9aca5b353f5fa903d72890",
+        "profile_sha256": "fa6ee43ef5b9789f84993ca925cc7ac81e1b23d8257f4ab6b1260fb8d81e89a3",
+        "source_labels_read": false,
+        "dwarf_read_by_solver": false
+      },
+      "exact": {
+        "best_mask": 0,
+        "best_energy": 0,
+        "feasible_assignments": 16,
+        "seconds": 9.62910708039999e-05
+      },
+      "qaoa": {
+        "layers": 1,
+        "gamma": 0.7853981633974483,
+        "beta": 0.19634954084936207,
+        "normalization": 1,
+        "parameter_selection": "fixed 16-point grid using exact classical statevector expectation; no QPU speedup claimed",
+        "seconds_including_grid": 0.0008911658078432083
+      },
+      "simulator": {
+        "backend": "stdlib-statevector-qaoa",
+        "shots": 1024,
+        "valid_shots": 1024,
+        "valid_fraction": 1.0,
+        "best_mask": 0,
+        "best_energy": 0,
+        "verified": true
+      },
+      "random": {
+        "backend": "uniform-random",
+        "shots": 1024,
+        "valid_shots": 1024,
+        "valid_fraction": 1.0,
+        "best_mask": 0,
+        "best_energy": 0,
+        "verified": true
+      },
+      "sdk_circuit_check": {
+        "schema": "fission.quantum-assist.ibm.v1",
+        "files": {
+          "problem.json": "db7e62f29b35c985deac63fede8cf515f5fba6e4b5b04fba74b120cfa13c8ed4",
+          "solution.json": "6af0c0e68b240eb6385c7e550e41e76556e2e130876c257d545477132cb10920",
+          "circuit.qpy": "468476bb07f965a121e3fbf8e767d789d1beb28ba97bcc603376506a8ed44a84"
+        },
+        "problem_sha256": "94187dbfd92ebb2c16537bac5d3ec744150cb3a58b2004982feb85c1e8d3ee8d",
+        "qubits": 4,
+        "shots": 1024,
+        "max_execution_seconds": 60,
+        "qiskit": "2.6.0",
+        "qiskit_ibm_runtime": "0.50.0",
+        "statevector_max_error": 2.7755575615628914e-17,
+        "logical_operations": {
+          "h": 4,
+          "rx": 4,
+          "measure": 4,
+          "barrier": 1
+        },
+        "submitted": false,
+        "dry_run_used": false,
+        "scope": "candidate sampling; not a DecBench score or equivalence proof"
+      },
+      "wall_seconds": 0.7995581249706447
+    }
+  ],
+  "compiler": "Homebrew clang version 22.1.8",
+  "compiler_arguments": [
+    "--target=x86_64-unknown-linux-gnu",
+    "-O1",
+    "-g0",
+    "-ffreestanding",
+    "-fno-inline",
+    "-nostdlib",
+    "-fuse-ld=lld",
+    "-Wl,-e,qa_arithmetic",
+    "-Wl,--build-id=none",
+    "/Users/sjkim1127/Documents/ChatGPT/fission-research/experiments/quantum/decompiler-assist/functions.c",
+    "-o",
+    "/Users/sjkim1127/Documents/ChatGPT/fission-research/artifacts/quantum-assist/final-capture-v2/functions.elf"
+  ],
+  "source_sha256": "8fac00d3d5de0808906857721f72db69231c236157beec7116378cff36f7053e",
+  "binary_sha256": "e20eedb65cee9728cff8d88bce7e647f1ebb869d4cb55471bc1530e8169990e0",
+  "forge_commit": "97e284ff40fe1af3954fd62f6f230a1e4f252f4b",
+  "attempted": 3,
+  "passed": 3,
+  "status": "passed",
+  "limits": [
+    "three authored ELF fixtures; not a real-project decompiler quality benchmark",
+    "one tiny two-slot conflict graph and two edgeless negative controls",
+    "exactly tuned classical statevector; no QPU speedup claimed",
+    "candidate def-use preservation only; no source output rewritten or behavior improvement established",
+    "fresh Fission lifting occurs only with --fresh; offline replay does not relift",
+    "no current hardware execution or DecBench score"
+  ]
+}

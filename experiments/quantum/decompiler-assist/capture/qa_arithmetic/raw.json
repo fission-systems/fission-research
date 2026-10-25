@@ -1,0 +1,1018 @@
+{
+  "decode_address": "0x1260",
+  "decoded_instructions": 6,
+  "entry_address": "0x1260",
+  "pcode": {
+    "blocks": [
+      {
+        "index": 0,
+        "ops": [
+          {
+            "address": 4704,
+            "asm_mnemonic": "INT_ADD",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 56,
+                "size": 8,
+                "space_id": 4
+              },
+              {
+                "constant_val": 7,
+                "is_constant": true,
+                "offset": 7,
+                "size": 8,
+                "space_id": 0
+              }
+            ],
+            "opcode": "IntAdd",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 36608,
+              "size": 8,
+              "space_id": 2
+            },
+            "seq_num": 0
+          },
+          {
+            "address": 4704,
+            "asm_mnemonic": "SUBPIECE",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 36608,
+                "size": 8,
+                "space_id": 2
+              },
+              {
+                "constant_val": 0,
+                "is_constant": true,
+                "offset": 0,
+                "size": 4,
+                "space_id": 0
+              }
+            ],
+            "opcode": "SubPiece",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 8,
+              "size": 4,
+              "space_id": 4
+            },
+            "seq_num": 1
+          },
+          {
+            "address": 4704,
+            "asm_mnemonic": "INT_ZEXT",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 8,
+                "size": 4,
+                "space_id": 4
+              }
+            ],
+            "opcode": "IntZExt",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 8,
+              "size": 8,
+              "space_id": 4
+            },
+            "seq_num": 2
+          },
+          {
+            "address": 4707,
+            "asm_mnemonic": "INT_ADD",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 48,
+                "size": 8,
+                "space_id": 4
+              },
+              {
+                "constant_val": 3,
+                "is_constant": true,
+                "offset": 3,
+                "size": 8,
+                "space_id": 0
+              }
+            ],
+            "opcode": "IntAdd",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 36608,
+              "size": 8,
+              "space_id": 2
+            },
+            "seq_num": 3
+          },
+          {
+            "address": 4707,
+            "asm_mnemonic": "SUBPIECE",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 36608,
+                "size": 8,
+                "space_id": 2
+              },
+              {
+                "constant_val": 0,
+                "is_constant": true,
+                "offset": 0,
+                "size": 4,
+                "space_id": 0
+              }
+            ],
+            "opcode": "SubPiece",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 0,
+              "size": 4,
+              "space_id": 4
+            },
+            "seq_num": 4
+          },
+          {
+            "address": 4707,
+            "asm_mnemonic": "INT_ZEXT",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 0,
+                "size": 4,
+                "space_id": 4
+              }
+            ],
+            "opcode": "IntZExt",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 0,
+              "size": 8,
+              "space_id": 4
+            },
+            "seq_num": 5
+          },
+          {
+            "address": 4710,
+            "asm_mnemonic": "INT_SEXT",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 0,
+                "size": 4,
+                "space_id": 4
+              }
+            ],
+            "opcode": "IntSExt",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 614656,
+              "size": 8,
+              "space_id": 2
+            },
+            "seq_num": 6
+          },
+          {
+            "address": 4710,
+            "asm_mnemonic": "INT_SEXT",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 8,
+                "size": 4,
+                "space_id": 4
+              }
+            ],
+            "opcode": "IntSExt",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 614912,
+              "size": 8,
+              "space_id": 2
+            },
+            "seq_num": 7
+          },
+          {
+            "address": 4710,
+            "asm_mnemonic": "INT_MULT",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 614656,
+                "size": 8,
+                "space_id": 2
+              },
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 614912,
+                "size": 8,
+                "space_id": 2
+              }
+            ],
+            "opcode": "IntMult",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 615424,
+              "size": 8,
+              "space_id": 2
+            },
+            "seq_num": 8
+          },
+          {
+            "address": 4710,
+            "asm_mnemonic": "SUBPIECE",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 615424,
+                "size": 8,
+                "space_id": 2
+              },
+              {
+                "constant_val": 0,
+                "is_constant": true,
+                "offset": 0,
+                "size": 4,
+                "space_id": 0
+              }
+            ],
+            "opcode": "SubPiece",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 0,
+              "size": 4,
+              "space_id": 4
+            },
+            "seq_num": 9
+          },
+          {
+            "address": 4710,
+            "asm_mnemonic": "SUBPIECE",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 615424,
+                "size": 8,
+                "space_id": 2
+              },
+              {
+                "constant_val": 4,
+                "is_constant": true,
+                "offset": 4,
+                "size": 4,
+                "space_id": 0
+              }
+            ],
+            "opcode": "SubPiece",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 616192,
+              "size": 4,
+              "space_id": 2
+            },
+            "seq_num": 10
+          },
+          {
+            "address": 4710,
+            "asm_mnemonic": "INT_SEXT",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 0,
+                "size": 4,
+                "space_id": 4
+              }
+            ],
+            "opcode": "IntSExt",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 369152,
+              "size": 8,
+              "space_id": 2
+            },
+            "seq_num": 11
+          },
+          {
+            "address": 4710,
+            "asm_mnemonic": "INT_NOTEQUAL",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 369152,
+                "size": 8,
+                "space_id": 2
+              },
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 615424,
+                "size": 8,
+                "space_id": 2
+              }
+            ],
+            "opcode": "IntNotEqual",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 512,
+              "size": 1,
+              "space_id": 4
+            },
+            "seq_num": 12
+          },
+          {
+            "address": 4710,
+            "asm_mnemonic": "COPY",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 512,
+                "size": 1,
+                "space_id": 4
+              }
+            ],
+            "opcode": "Copy",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 523,
+              "size": 1,
+              "space_id": 4
+            },
+            "seq_num": 13
+          },
+          {
+            "address": 4710,
+            "asm_mnemonic": "INT_ZEXT",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 0,
+                "size": 4,
+                "space_id": 4
+              }
+            ],
+            "opcode": "IntZExt",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 0,
+              "size": 8,
+              "space_id": 4
+            },
+            "seq_num": 14
+          },
+          {
+            "address": 4713,
+            "asm_mnemonic": "INT_LESS",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 56,
+                "size": 4,
+                "space_id": 4
+              },
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 48,
+                "size": 4,
+                "space_id": 4
+              }
+            ],
+            "opcode": "IntLess",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 512,
+              "size": 1,
+              "space_id": 4
+            },
+            "seq_num": 15
+          },
+          {
+            "address": 4713,
+            "asm_mnemonic": "INT_SBORROW",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 56,
+                "size": 4,
+                "space_id": 4
+              },
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 48,
+                "size": 4,
+                "space_id": 4
+              }
+            ],
+            "opcode": "IntSBorrow",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 523,
+              "size": 1,
+              "space_id": 4
+            },
+            "seq_num": 16
+          },
+          {
+            "address": 4713,
+            "asm_mnemonic": "INT_SUB",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 56,
+                "size": 4,
+                "space_id": 4
+              },
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 48,
+                "size": 4,
+                "space_id": 4
+              }
+            ],
+            "opcode": "IntSub",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 56,
+              "size": 4,
+              "space_id": 4
+            },
+            "seq_num": 17
+          },
+          {
+            "address": 4713,
+            "asm_mnemonic": "INT_ZEXT",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 56,
+                "size": 4,
+                "space_id": 4
+              }
+            ],
+            "opcode": "IntZExt",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 56,
+              "size": 8,
+              "space_id": 4
+            },
+            "seq_num": 18
+          },
+          {
+            "address": 4713,
+            "asm_mnemonic": "INT_SLESS",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 56,
+                "size": 4,
+                "space_id": 4
+              },
+              {
+                "constant_val": 0,
+                "is_constant": true,
+                "offset": 0,
+                "size": 4,
+                "space_id": 0
+              }
+            ],
+            "opcode": "IntSLess",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 519,
+              "size": 1,
+              "space_id": 4
+            },
+            "seq_num": 19
+          },
+          {
+            "address": 4713,
+            "asm_mnemonic": "INT_EQUAL",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 56,
+                "size": 4,
+                "space_id": 4
+              },
+              {
+                "constant_val": 0,
+                "is_constant": true,
+                "offset": 0,
+                "size": 4,
+                "space_id": 0
+              }
+            ],
+            "opcode": "IntEqual",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 518,
+              "size": 1,
+              "space_id": 4
+            },
+            "seq_num": 20
+          },
+          {
+            "address": 4713,
+            "asm_mnemonic": "INT_AND",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 56,
+                "size": 4,
+                "space_id": 4
+              },
+              {
+                "constant_val": 255,
+                "is_constant": true,
+                "offset": 255,
+                "size": 4,
+                "space_id": 0
+              }
+            ],
+            "opcode": "IntAnd",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 361216,
+              "size": 4,
+              "space_id": 2
+            },
+            "seq_num": 21
+          },
+          {
+            "address": 4713,
+            "asm_mnemonic": "POPCOUNT",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 361216,
+                "size": 4,
+                "space_id": 2
+              }
+            ],
+            "opcode": "PopCount",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 361472,
+              "size": 1,
+              "space_id": 2
+            },
+            "seq_num": 22
+          },
+          {
+            "address": 4713,
+            "asm_mnemonic": "INT_AND",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 361472,
+                "size": 1,
+                "space_id": 2
+              },
+              {
+                "constant_val": 1,
+                "is_constant": true,
+                "offset": 1,
+                "size": 1,
+                "space_id": 0
+              }
+            ],
+            "opcode": "IntAnd",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 361728,
+              "size": 1,
+              "space_id": 2
+            },
+            "seq_num": 23
+          },
+          {
+            "address": 4713,
+            "asm_mnemonic": "INT_EQUAL",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 361728,
+                "size": 1,
+                "space_id": 2
+              },
+              {
+                "constant_val": 0,
+                "is_constant": true,
+                "offset": 0,
+                "size": 1,
+                "space_id": 0
+              }
+            ],
+            "opcode": "IntEqual",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 514,
+              "size": 1,
+              "space_id": 4
+            },
+            "seq_num": 24
+          },
+          {
+            "address": 4715,
+            "asm_mnemonic": "COPY",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": true,
+                "offset": 0,
+                "size": 1,
+                "space_id": 0
+              }
+            ],
+            "opcode": "Copy",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 512,
+              "size": 1,
+              "space_id": 4
+            },
+            "seq_num": 25
+          },
+          {
+            "address": 4715,
+            "asm_mnemonic": "COPY",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": true,
+                "offset": 0,
+                "size": 1,
+                "space_id": 0
+              }
+            ],
+            "opcode": "Copy",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 523,
+              "size": 1,
+              "space_id": 4
+            },
+            "seq_num": 26
+          },
+          {
+            "address": 4715,
+            "asm_mnemonic": "INT_XOR",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 0,
+                "size": 4,
+                "space_id": 4
+              },
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 56,
+                "size": 4,
+                "space_id": 4
+              }
+            ],
+            "opcode": "IntXor",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 0,
+              "size": 4,
+              "space_id": 4
+            },
+            "seq_num": 27
+          },
+          {
+            "address": 4715,
+            "asm_mnemonic": "INT_ZEXT",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 0,
+                "size": 4,
+                "space_id": 4
+              }
+            ],
+            "opcode": "IntZExt",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 0,
+              "size": 8,
+              "space_id": 4
+            },
+            "seq_num": 28
+          },
+          {
+            "address": 4715,
+            "asm_mnemonic": "INT_SLESS",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 0,
+                "size": 4,
+                "space_id": 4
+              },
+              {
+                "constant_val": 0,
+                "is_constant": true,
+                "offset": 0,
+                "size": 4,
+                "space_id": 0
+              }
+            ],
+            "opcode": "IntSLess",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 519,
+              "size": 1,
+              "space_id": 4
+            },
+            "seq_num": 29
+          },
+          {
+            "address": 4715,
+            "asm_mnemonic": "INT_EQUAL",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 0,
+                "size": 4,
+                "space_id": 4
+              },
+              {
+                "constant_val": 0,
+                "is_constant": true,
+                "offset": 0,
+                "size": 4,
+                "space_id": 0
+              }
+            ],
+            "opcode": "IntEqual",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 518,
+              "size": 1,
+              "space_id": 4
+            },
+            "seq_num": 30
+          },
+          {
+            "address": 4715,
+            "asm_mnemonic": "INT_AND",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 0,
+                "size": 4,
+                "space_id": 4
+              },
+              {
+                "constant_val": 255,
+                "is_constant": true,
+                "offset": 255,
+                "size": 4,
+                "space_id": 0
+              }
+            ],
+            "opcode": "IntAnd",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 361216,
+              "size": 4,
+              "space_id": 2
+            },
+            "seq_num": 31
+          },
+          {
+            "address": 4715,
+            "asm_mnemonic": "POPCOUNT",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 361216,
+                "size": 4,
+                "space_id": 2
+              }
+            ],
+            "opcode": "PopCount",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 361472,
+              "size": 1,
+              "space_id": 2
+            },
+            "seq_num": 32
+          },
+          {
+            "address": 4715,
+            "asm_mnemonic": "INT_AND",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 361472,
+                "size": 1,
+                "space_id": 2
+              },
+              {
+                "constant_val": 1,
+                "is_constant": true,
+                "offset": 1,
+                "size": 1,
+                "space_id": 0
+              }
+            ],
+            "opcode": "IntAnd",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 361728,
+              "size": 1,
+              "space_id": 2
+            },
+            "seq_num": 33
+          },
+          {
+            "address": 4715,
+            "asm_mnemonic": "INT_EQUAL",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 361728,
+                "size": 1,
+                "space_id": 2
+              },
+              {
+                "constant_val": 0,
+                "is_constant": true,
+                "offset": 0,
+                "size": 1,
+                "space_id": 0
+              }
+            ],
+            "opcode": "IntEqual",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 514,
+              "size": 1,
+              "space_id": 4
+            },
+            "seq_num": 34
+          },
+          {
+            "address": 4717,
+            "asm_mnemonic": "LOAD",
+            "inputs": [
+              {
+                "constant_val": 3,
+                "is_constant": true,
+                "offset": 3,
+                "size": 8,
+                "space_id": 0
+              },
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 32,
+                "size": 8,
+                "space_id": 4
+              }
+            ],
+            "opcode": "Load",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 648,
+              "size": 8,
+              "space_id": 4
+            },
+            "seq_num": 35
+          },
+          {
+            "address": 4717,
+            "asm_mnemonic": "INT_ADD",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 32,
+                "size": 8,
+                "space_id": 4
+              },
+              {
+                "constant_val": 8,
+                "is_constant": true,
+                "offset": 8,
+                "size": 8,
+                "space_id": 0
+              }
+            ],
+            "opcode": "IntAdd",
+            "output": {
+              "constant_val": 0,
+              "is_constant": false,
+              "offset": 32,
+              "size": 8,
+              "space_id": 4
+            },
+            "seq_num": 36
+          },
+          {
+            "address": 4717,
+            "asm_mnemonic": "RETURN",
+            "inputs": [
+              {
+                "constant_val": 0,
+                "is_constant": false,
+                "offset": 648,
+                "size": 8,
+                "space_id": 4
+              }
+            ],
+            "opcode": "Return",
+            "output": null,
+            "seq_num": 37
+          }
+        ],
+        "start_address": 4704,
+        "successors": []
+      }
+    ]
+  },
+  "stop_reason": "terminal_control_flow",
+  "template_source_counts": {
+    "sla_construct_tpl": 6
+  }
+}

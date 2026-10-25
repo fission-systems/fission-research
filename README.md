@@ -108,6 +108,7 @@ architecture or device support. Detailed observations and revisions are in
 | **GPU** | GFX900 encoding experiments; SGPR/SCC scalar add/carry and wave64 `v_add_u32` with masked lane writes; limited CUDA C++/PTX projections. | Kernel ABI/layout integration, memory, divergence and hardware execution validation. |
 | **VM** | JVM `iadd` decode and multiple FIR projections. | Complete JVM methods, CPython and WASM frontends. |
 | **Quantum** | Small reference circuits, declared noise channels, bounded control flow, limited OpenQASM and reference QISA words; one actual IBM Bell-circuit observation. | General QPU binaries, current device calibration correction and general quantum programs. |
+| **External QPU solver** | Existing Fission P-code → Forge SSA → tiny allocation problem → IBM QPU → checked candidate; one six-qubit job, 949/1,024 feasible samples. | Source recovery application, DecBench scoring and any advantage over classical solving. |
 | **FPGA** | Eight authored FIR functions through Verilog, iCE40 synthesis, placement/routing and HX8K/CT256 bitstream generation. | Board pin/electrical contracts, clocked runtime, board execution and formal bitstream semantics. |
 | **Other computational models** | DSP saturation, scalar tensor dot, MAC, discrete LIF/RC steps, PIM placement metadata and a dataflow DAG. The same kernels can be mapped to FPGA. | Device ISAs/runtimes, tensor storage/layout, event timing, PIM memory effects, continuous dynamics and CGRA scheduling. |
 | **Output backends** | Checked C, Rust and Go state-code projections; bounded GPU and HDL outputs; ordinary C machine-word functions for an explicit x86-64 integer leaf contract. | Original source prototypes, general ABI recovery and complete Python/Java output. |
@@ -159,6 +160,7 @@ For actual regeneration, follow the experiment's prerequisites and commands:
 - [Owned ELF → FSL → FIR → source](experiments/pipeline/owned-elf/README.md)
 - [Owned loader profile catalog](experiments/migration/loader-profiles/README.md)
 - [Owned ELF → FIR → scalar C functions](experiments/pipeline/scalar-functions/README.md)
+- [Existing Fission → external QPU solver](experiments/quantum/decompiler-assist/README.md)
 - [FIR → RTL → iCE40 bitstream](experiments/fabric/ice40-hx8k/README.md)
 - [C/Rust/Go output contracts](experiments/output/backend-contract/README.md)
 - [Historical artifact reproduction](docs/reproduction.md), including `make reproduce`

@@ -1,0 +1,29 @@
+{
+  "schema": "fission.quantum-assist.receipt.v1",
+  "bundle_sha256": "6f9a3afe0c82537b7689a8705e02f09efb33cbb14907be5c12fcb5f5066cfe24",
+  "problem_sha256": "7dd3782352c52c3ee3522503cdb17edbe28da01027d1e0a5db442517a1482f4b",
+  "crn_sha256": "aa102c7bf178dd45bfd5877b126e845ca3ad2635292885b3b1f7f986d790cfea",
+  "backend": "ibm_fez",
+  "state": "submitted",
+  "submission_posts": 1,
+  "shots": 1024,
+  "max_execution_seconds": 60,
+  "dry_run": false,
+  "account": {
+    "plan": "open",
+    "limit_seconds": 600,
+    "consumed_seconds": 2,
+    "remaining_seconds": 598
+  },
+  "transpiled_depth": 12,
+  "transpiled_operations": {
+    "rz": 18,
+    "sx": 12,
+    "measure": 6,
+    "cz": 4,
+    "barrier": 1
+  },
+  "transpiled_qpy_sha256": "35f813085b1700ae3d0539824ee41588b7083fdc8d7e49134187fc3808b9ede7",
+  "wire_body_sha256": "1f4cc093c38a436f14131eca641a88f079ea726a6175b0ce898e8e5a3d67c8fd",
+  "job_id": "dbemjlom94ac738s42pg"
+}

@@ -975,3 +975,39 @@ This confirms that job, not the complete research/native workflows. Native run
 39236863358 separately failed the existing interactive debugger attach test with
 ESRCH while its other Linux tests were still in progress; no full PR CI success
 is claimed, and no debugger code was changed by this experiment.
+
+
+## 2026-10-25 — Existing Fission to an optional IBM QPU solver
+
+The [decompiler-assist experiment](../experiments/quantum/decompiler-assist/README.md)
+uses the existing product raw-P-code CLI and Forge SSA serialization to extract
+anonymous temporary live ranges from three newly compiled ELF fixtures. It adds
+an external script boundary, not a QPU decompiler or product recovery pass. The
+six/two/four-bit two-slot problems have two/zero/zero interference edges. The two
+edgeless cases are negative controls. Solver input contains no source label or
+DWARF. Exact enumeration, uniform sampling and a classically tuned one-layer
+QAOA circuit are compared; all proposed slot assignments are checked against the
+original SSA definition/use identities.
+
+One real IBM free Open Plan job `dbemjlom94ac738s42pg` completed on `ibm_fez`:
+one PUB, six logical qubits, 1,024 shots, one observed POST, 60-second requested
+limit. It returned 949 feasible samples (92.68%) and the same cost-zero candidate
+as enumeration. Reported QPU charge time is two seconds; account usage rose from
+2 to 4 of 600 seconds. The seeded software reference returned 1,024 feasible
+samples and uniform random returned 250, both also finding cost zero. Enumeration
+was about 0.159 ms locally; QPU provider creation-to-completion was about 12 s.
+No controlled speedup or better solution was demonstrated. All 16 feasible
+assignments of the 64-state hardware instance are optimal; this is an easy
+connection/constraint test. QAOA angles came from a complete classical grid,
+so no quantum-advantage inference is warranted.
+
+Frozen raw P-code, SSA, problems, statevector/Qiskit comparisons, logical and
+transpiled QPY, packed ordered hardware shots, result counts, receipt and usage
+are archived. Credentials were entered transiently and are not published.
+Offline replay re-decodes the captured hardware data without another job.
+
+No C recovery candidate was applied and no DecBench score was computed;
+before/after/delta are null. Source variable identity/types, general allocation,
+CFG/ABI recovery and real-project validation remain open. A measured recovery
+ambiguity and verified candidate application are required before claiming any
+quality improvement. No native Fission or Forge source dependency was added.

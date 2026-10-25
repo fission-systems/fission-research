@@ -1,5 +1,13 @@
 # Fission FSL/FIR 연구 — AI 작업 이관
 
+> 2026-10-25: [existing Fission → external QPU solver](../experiments/quantum/decompiler-assist/README.md).
+> One real six-qubit IBM job returned 949/1,024 valid two-slot temporary plans,
+> matching the trivial classical optimum; reported QPU charge was 2 s. No C
+> recovery patch or DecBench score. This uses product P-code plus Forge's existing
+> SSA serializer, independently of FSL/FIR and QPU decompilation. Offline replay
+> never submits another job. Do not confuse feasible-plan rate with code accuracy.
+
+
 > 2026-10-19 scalar function follow-up: [owned ELF → FIR → C](../experiments/pipeline/scalar-functions/README.md),
 > native `0364df063`. Restricted explicit SysV AMD64 integer leaf admission,
 > acyclic CFG, return/control inputs, stack/preserved GPR checks and ordinary C

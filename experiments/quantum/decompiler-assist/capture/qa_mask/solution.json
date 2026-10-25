@@ -1,0 +1,69 @@
+{
+  "schema": "fission.quantum-assist.solution.v1",
+  "problem_sha256": "87729e44fd853ea41630978be0db95be7565cc10efe3f7e23f489993dd068601",
+  "exact": {
+    "best_mask": 0,
+    "best_energy": 0,
+    "feasible_assignments": 4,
+    "seconds": 2.1416926756501198e-05
+  },
+  "qaoa": {
+    "layers": 1,
+    "gamma": 0.7853981633974483,
+    "beta": 0.19634954084936207,
+    "normalization": 1,
+    "parameter_selection": "fixed 16-point grid using exact classical statevector expectation; no QPU speedup claimed",
+    "seconds_including_grid": 0.0004654999356716871,
+    "probabilities": [
+      0.24999999999999994,
+      0.24999999999999994,
+      0.24999999999999994,
+      0.24999999999999994
+    ]
+  },
+  "simulator": {
+    "backend": "stdlib-statevector-qaoa",
+    "shots": 1024,
+    "valid_shots": 1024,
+    "valid_fraction": 1.0,
+    "best_mask": 0,
+    "best_energy": 0,
+    "verified": true,
+    "slots": {
+      "4": 0,
+      "6": 0
+    },
+    "counts": {
+      "0": 272,
+      "1": 248,
+      "2": 270,
+      "3": 234
+    }
+  },
+  "random": {
+    "backend": "uniform-random",
+    "shots": 1024,
+    "valid_shots": 1024,
+    "valid_fraction": 1.0,
+    "best_mask": 0,
+    "best_energy": 0,
+    "verified": true,
+    "slots": {
+      "4": 0,
+      "6": 0
+    },
+    "counts": {
+      "0": 270,
+      "1": 247,
+      "2": 247,
+      "3": 260
+    }
+  },
+  "shots": 1024,
+  "seed": 2510,
+  "limits": [
+    "slot allocation candidate only; no source type inference or production rewrite",
+    "classically tuned small circuit; not quantum advantage",
+    "DecBench not evaluated; semantic/metric improvement not established"
+  ]
+}

@@ -1,0 +1,54 @@
+pcode-plus-ssa-v0 x86_64 le ptr8 ram_word1
+block0 effect0
+insn0
+%0:1=livein(r38)
+%1:4=IntZExt(%0) @r8
+%2:8=IntZExt(%1) @r8
+insn1
+%3:7=livein(r39)
+%4:8=IntMult(le(%0,%3),#1:8)
+%5:8=livein(r30)
+%6:8=IntAdd(%5,%4)
+%7:4=SubPiece(%6,#0:4) @r0
+%8:8=IntZExt(%7) @r0
+insn2
+%9:4=Copy(%5[0:4]) @r10
+%10:8=IntZExt(%9) @r10
+insn3
+%11:1=Copy(#0:1) @r200
+%12:1=Copy(#0:1) @r20b
+%13:4=IntOr(%10[0:4],#11:4) @r10
+%14:8=IntZExt(%13) @r10
+%15:1=IntSLess(%14[0:4],#0:4) @r207
+%16:1=IntEqual(%14[0:4],#0:4) @r206
+%17:4=IntAnd(%14[0:4],#ff:4)
+%18:1=PopCount(%17)
+%19:1=IntAnd(%18,#1:1)
+%20:1=IntEqual(%19,#0:1) @r202
+insn4
+%21:1=IntCarry(%14[0:4],%2[0:4]) @r200
+%22:1=IntSCarry(%14[0:4],%2[0:4]) @r20b
+%23:4=IntAdd(%14[0:4],%2[0:4]) @r10
+%24:8=IntZExt(%23) @r10
+%25:1=IntSLess(%24[0:4],#0:4) @r207
+%26:1=IntEqual(%24[0:4],#0:4) @r206
+%27:4=IntAnd(%24[0:4],#ff:4)
+%28:1=PopCount(%27)
+%29:1=IntAnd(%28,#1:1)
+%30:1=IntEqual(%29,#0:1) @r202
+insn5
+%31:1=Copy(#0:1) @r200
+%32:1=Copy(#0:1) @r20b
+%33:4=IntXor(%8[0:4],%24[0:4]) @r0
+%34:8=IntZExt(%33) @r0
+%35:1=IntSLess(%34[0:4],#0:4) @r207
+%36:1=IntEqual(%34[0:4],#0:4) @r206
+%37:4=IntAnd(%34[0:4],#ff:4)
+%38:1=PopCount(%37)
+%39:1=IntAnd(%38,#1:1)
+%40:1=IntEqual(%39,#0:1) @r202
+insn6
+%41:8=livein(r20)
+%42:8=Load(#3:8,%41) !read_ram_may_trap e0->e1 @r288
+%43:8=IntAdd(%41,#8:8) @r20
+Return(%42) !return e1->e2

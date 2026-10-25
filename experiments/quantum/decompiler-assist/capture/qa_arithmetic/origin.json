@@ -1,0 +1,11 @@
+{
+  "fission_commit": "f714ffdf656fbc25993a4e6ffb038bb851ac6ba5",
+  "fission_cli_sha256": "6e21288510bafdece7ca01b0230f1d9604c47b48c0f1ab400f0b8b9ac6b310b9",
+  "forge_sha256": "64f1656eef03ea8c138dd4bc2c45ea5ecc1d254c724682c30edf42e28ee824b3",
+  "binary_sha256": "e20eedb65cee9728cff8d88bce7e647f1ebb869d4cb55471bc1530e8169990e0",
+  "address": "0x1260",
+  "raw_sha256": "7b66236769dc5271ca96f9f75b9d967ec8980a742fa659d83f29987fb7640934",
+  "profile_sha256": "fa6ee43ef5b9789f84993ca925cc7ac81e1b23d8257f4ab6b1260fb8d81e89a3",
+  "source_labels_read": false,
+  "dwarf_read_by_solver": false
+}

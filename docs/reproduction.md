@@ -242,3 +242,13 @@ The `owned-scalar-functions` CI job uses a sparse native checkout without legacy
 assets and pins its own compiler revision. The frozen capture checker verifies
 published evidence separately from fresh behavioral comparison. See the
 [scope, commands and measured report](../experiments/pipeline/scalar-functions/README.md).
+
+## External QPU solver for existing Fission output
+
+`tools/quantum_assist_reproduce.py` re-extracts a tiny allocation problem from
+frozen SSA and checks exact/QAOA samples, independently built Qiskit probabilities
+and archived IBM hardware shots. `--fresh` additionally recompiles the authored
+fixtures and calls the existing Fission CLI plus Forge serializer. The default
+replay has no IBM connection or job submission. No source recovery patch or
+DecBench score is established. See the
+[full contract and real hardware observation](../experiments/quantum/decompiler-assist/README.md).

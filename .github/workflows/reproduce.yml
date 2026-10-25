@@ -677,3 +677,30 @@ jobs:
             artifacts/scalar-functions-linux/*/disassembly.txt
             artifacts/scalar-functions-linux/*/decompiled/*
           if-no-files-found: ignore
+
+  quantum-decompiler-assist:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install isolated pinned SDK for offline circuit verification
+        run: |
+          python3 -m venv artifacts/assist-sdk
+          artifacts/assist-sdk/bin/pip install -r experiments/quantum/ibm-hardware-bell-xx/sdk-requirements.lock.txt
+      - name: Check solver contracts and replay captured hardware without network calls
+        run: |
+          artifacts/assist-sdk/bin/python -m unittest discover -s tests -p test_quantum_assist.py -v
+          python3 tools/quantum_assist_reproduce.py --sdk-python artifacts/assist-sdk/bin/python --output artifacts/assist-replay
+      - name: Preserve offline solver evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: quantum-decompiler-assist-offline
+          path: |
+            artifacts/assist-replay/report.json
+            artifacts/assist-replay/*/solution.json
+            artifacts/assist-replay/*/ibm/manifest.json
+          if-no-files-found: ignore
