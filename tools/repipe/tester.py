@@ -78,7 +78,7 @@ REPORT_SCHEMA = {
 
 # Strings that must never appear in what a tester asked a tool to do: they
 # would mean it reached for the answer key or the source.
-TRIPWIRE = ("scripts/repipe", "answer.json", "re-needs", "gen_data", ".inc", "targets/")
+TRIPWIRE = ("tools/repipe", "scripts/repipe", "answer.json", "re-needs", "gen_data", ".inc", "targets/")
 
 
 def render_prompt(prior_needs: list) -> str:

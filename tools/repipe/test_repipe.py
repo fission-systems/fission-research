@@ -3,7 +3,7 @@
 No Fission build is needed: ``probe.check`` takes an injectable runner, so each
 test scripts exactly what ``fission_cli`` "printed" and asserts the decision.
 
-    python3 -m unittest discover -s scripts/repipe -p 'test_*.py'
+    python3 -m unittest discover -s tools/repipe -p 'test_*.py'
 """
 
 import hashlib
@@ -237,7 +237,7 @@ class ArenaTests(unittest.TestCase):
     def test_profile_denies_every_checkout(self):
         prof = arena_mod.sandbox_profile(Path("/a"), Path("/c/fission_cli"), [])
         for rule in ("(deny network*)", '(deny process-exec (require-not (literal "/c/fission_cli")))',
-                     "/scripts/repipe(/|$)", "/docs/re-needs(/|$)"):
+                     "/tools/repipe(/|$)", "/scripts/repipe(/|$)", "/docs/re-needs(/|$)"):
             self.assertIn(rule, prof)
 
 
@@ -387,6 +387,7 @@ class TripwireTests(unittest.TestCase):
         self.assertFalse(self.summarize("StructuredOutput", "tables not resolved to targets/constants")["contaminated"])
 
     def test_a_tool_reaching_for_the_sources_trips(self):
+        self.assertTrue(self.summarize("Read", "../../tools/repipe/targets/x.c")["contaminated"])
         self.assertTrue(self.summarize("Read", "../../scripts/repipe/targets/x.c")["contaminated"])
 
 

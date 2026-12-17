@@ -25,6 +25,12 @@ compares the pseudocode with the machine code in the emulator. Kuna has no such
 oracle; its "wrong" reports rest on text assertions. Each need records the
 strongest evidence behind it (`verifier` > `emulator` > `static`).
 
+This loop lived in the Fission repository until ADR 0032 moved it here, unchanged
+except for paths, from `fission-systems/Fission@d99fd3fa1`. Run the commands below
+from this repository's root. They test a Fission checkout: by default the ignored
+`Fission/` directory at this repository's root, otherwise the one named by
+`--fission-repo` or `FISSION_REPO`. `cargo` commands run in that checkout.
+
 Phase 1 (this document's scope) is run by hand, one round at a time. Nothing
 schedules it, nothing loops, and every step that spends money needs an
 explicit cap and `--confirm`.
@@ -33,17 +39,17 @@ explicit cap and `--confirm`.
 
 | Path | What |
 |---|---|
-| `scripts/repipe/repipe.py` | the CLI: `preflight`, `targets-check`, `round`, `gate`, `cluster`, `report`, `needs`, `brief` |
-| `scripts/repipe/probe.py` | the predicate evaluator every other step reduces to |
-| `scripts/repipe/gate.py`, `cluster.py`, `needs.py` | two-arm gate, deterministic clustering, need records |
-| `scripts/repipe/arena.py`, `tester.py`, `grade.py` | containment, the tester runner, emulator grading |
-| `scripts/repipe/tester_prompt.md`, `builder_prompt.md` | the two agent briefs |
-| `scripts/repipe/targets/` | self-written C targets, their build script, pinned manifest, tasks and answer keys |
+| `tools/repipe/repipe.py` | the CLI: `preflight`, `targets-check`, `round`, `gate`, `cluster`, `report`, `needs`, `brief` |
+| `tools/repipe/probe.py` | the predicate evaluator every other step reduces to |
+| `tools/repipe/gate.py`, `cluster.py`, `needs.py` | two-arm gate, deterministic clustering, need records |
+| `tools/repipe/arena.py`, `tester.py`, `grade.py` | containment, the tester runner, emulator grading |
+| `tools/repipe/tester_prompt.md`, `builder_prompt.md` | the two agent briefs |
+| `tools/repipe/targets/` | self-written C targets, their build script, pinned manifest, tasks and answer keys |
 | `docs/re-needs/` | the durable backlog: one record per need, its probes, and every round's raw results |
 
 All of it is standard-library Python. Tests:
-`python3 -m unittest discover -s scripts/repipe -p 'test_*.py'` (run in CI's
-Script Checks job).
+`python3 -m unittest discover -s tools/repipe -p 'test_*.py'` (run in this
+repository's reproduction workflow).
 
 ## Targets
 
@@ -72,7 +78,7 @@ program accepts is a valid answer; the key's `accepts` entry is a witness.
 
 ### The build matrix
 
-`scripts/repipe/targets/build.sh` cross-compiles with `zig cc` to stripped Linux
+`tools/repipe/targets/build.sh` cross-compiles with `zig cc` to stripped Linux
 ELF and pins every sha256 in `manifest.json`:
 
 - `<program>` (four entries): round 1's builds, x86-64, one optimization level
@@ -139,8 +145,9 @@ none of which relies on the prompt:
    arguments that resolve outside the arena, meters every call into
    `.meter/toolcalls.jsonl`, and runs the real `fission_cli` under
    `sandbox-exec` with no network, no writes outside the arena, no `exec` of
-   anything except `fission_cli`, and no reads of `scripts/repipe/` or
-   `docs/re-needs/`, where the sources and answer keys live.
+   anything except `fission_cli`, and no reads of `tools/repipe/` or
+   `docs/re-needs/`, where the sources and answer keys live (nor of
+   `scripts/repipe/`, where older Fission checkouts still hold them).
 3. **The targets.** They are Linux ELF files (x86-64 and AArch64); the macOS
    arm64 kernel cannot execute them: it runs Mach-O, not ELF, whatever the ISA,
    so an AArch64 Linux binary is no more runnable on an Apple Silicon host than
@@ -157,10 +164,10 @@ containment than documented. A transcript tripwire also marks a tester
 ## Running a round
 
 ```bash
-cargo build -p fission-cli --release
-python3 scripts/repipe/repipe.py preflight
-python3 scripts/repipe/repipe.py targets-check        # reproducible + every entry calibrated
-python3 scripts/repipe/repipe.py round --round 1 --usd-per-tester 1.00
+(cd Fission && cargo build -p fission-cli --release)
+python3 tools/repipe/repipe.py preflight
+python3 tools/repipe/repipe.py targets-check        # reproducible + every entry calibrated
+python3 tools/repipe/repipe.py round --round 1 --usd-per-tester 1.00
 ```
 
 Without `--confirm`, `round` prints the plan -- the testers, model, auth mode,
@@ -183,9 +190,9 @@ Selection:
 Then, on the same build:
 
 ```bash
-python3 scripts/repipe/repipe.py gate    --round 1     # replay both arms
-python3 scripts/repipe/repipe.py cluster --round 1     # admitted reports -> needs
-python3 scripts/repipe/repipe.py report  --round 1     # rounds/001/README.md
+python3 tools/repipe/repipe.py gate    --round 1     # replay both arms
+python3 tools/repipe/repipe.py cluster --round 1     # admitted reports -> needs
+python3 tools/repipe/repipe.py report  --round 1     # rounds/001/README.md
 ```
 
 Commit `docs/re-needs/` (records, probes, `rounds/<NNN>/`). Arenas and
@@ -296,8 +303,8 @@ full), `perf` (`slow`/`costly`; before/after timing with a noise floor).
 ## Phase 2: one need per builder
 
 ```bash
-python3 scripts/repipe/repipe.py brief --need <id>          # the builder's prompt
-python3 scripts/repipe/repipe.py needs check --need <id>    # "flipped" == done
+python3 tools/repipe/repipe.py brief --need <id>          # the builder's prompt
+python3 tools/repipe/repipe.py needs check --need <id>    # "flipped" == done
 ```
 
 A builder gets one need, starts from `origin/main`, and is done when `needs
@@ -314,8 +321,8 @@ sufficient.
 ## Verify
 
 ```bash
-python3 scripts/repipe/repipe.py needs check            # every need, current build
-python3 scripts/repipe/repipe.py needs check --write    # record transitions
+python3 tools/repipe/repipe.py needs check            # every need, current build
+python3 tools/repipe/repipe.py needs check --write    # record transitions
 ```
 
 On a fresh build of `main`: an open need whose acceptance passes and whose

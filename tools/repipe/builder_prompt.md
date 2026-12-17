@@ -1,5 +1,5 @@
 You are closing exactly one need from Fission's RE-friction loop:
-`{{NEED_PATH}}` (need id `{{NEED_ID}}`, track `{{TRACK}}`).
+`{{NEED_PATH}}` in fission-research (need id `{{NEED_ID}}`, track `{{TRACK}}`).
 
 A tester trying to reverse-engineer a binary with `fission_cli` hit this, and a
 machine replayed it: on the gated build the need's **probe** (the bad
@@ -9,11 +9,13 @@ behaviour) passed and its **acceptance** (the desired behaviour) failed.
 
 1. Read the need record, `AGENTS.md`, and the nearest child `AGENTS.md` of the
    code you will touch.
-2. Reproduce on your branch, from `origin/main`:
+2. Reproduce on your branch, from `origin/main`. The loop lives in
+   `fission-systems/fission-research` (`tools/repipe/`); run it against your
+   Fission checkout:
 
    ```bash
    cargo build -p fission-cli --release
-   python3 scripts/repipe/repipe.py needs check --need {{NEED_ID}}
+   python3 <fission-research>/tools/repipe/repipe.py --fission-repo "$PWD" needs check --need {{NEED_ID}}
    ```
 
    `"acceptance": "open"` is the expected starting point. If it already says
@@ -25,7 +27,7 @@ behaviour) passed and its **acceptance** (the desired behaviour) failed.
 
 - Fix at the canonical owner (AGENTS.md Core Rule 1). The CLI is not a repair
   layer for decompiler semantics.
-- The targets under `scripts/repipe/targets/` are test fixtures. Never branch on
+- The targets under fission-research's `tools/repipe/targets/` are test fixtures. Never branch on
   their addresses, function names, sizes or bytes; restate the defect as an
   invariant any binary could hit.
 - Track `tooling`: emitted pseudocode must not change. Track `quality`: the
@@ -34,7 +36,7 @@ behaviour) passed and its **acceptance** (the desired behaviour) failed.
   after). Without that evidence, stop at a proposal. Track `perf`: before/after
   timing on the same build configuration, stating the noise floor.
 - Add a regression test at the owning crate that fails before your change and
-  passes after it. The acceptance probe itself stays in `docs/re-needs/probes/`
+  passes after it. The acceptance probe itself stays in fission-research's `docs/re-needs/probes/`
   and is re-run by the verify step; do not edit it to make it pass. If you
   believe the acceptance over-specifies (asserts a spelling rather than the
   property), say so in the PR and leave it unchanged.
@@ -50,7 +52,7 @@ owner analysis. The user decides.
 
 ## Done
 
-- `python3 scripts/repipe/repipe.py needs check --need {{NEED_ID}}` prints
+- `python3 <fission-research>/tools/repipe/repipe.py --fission-repo "$PWD" needs check --need {{NEED_ID}}` prints
   `"acceptance": "flipped"` on your branch's release build.
 - `cargo fmt --all --check`, the nextest suite of every crate you touched, and
   `cargo xtask preflight` pass.

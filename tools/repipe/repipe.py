@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fission's RE-friction loop: find where fission_cli fails an agent, gate it, file it.
 
-Runbook: docs/RE_FRICTION_LOOP.md. Stdlib only. Every subcommand that spends
+Runbook: docs/re-friction-loop.md. Stdlib only. Every subcommand that spends
 money requires an explicit cap and ``--confirm``; nothing here schedules
 itself or loops.
 
@@ -41,7 +41,10 @@ import tester as tester_mod  # noqa: E402
 
 REPO = HERE.parent.parent
 NEEDS = REPO / "docs" / "re-needs"
-DEFAULT_CLI = REPO / "target" / "release" / "fission_cli"
+# The Fission checkout under test: its release binary is the default CLI and its
+# git state goes into every gate's build identity. Default: the ignored
+# `Fission/` checkout at this repository's root, as other experiments use.
+DEFAULT_FISSION = Path(os.environ.get("FISSION_REPO", REPO / "Fission"))
 DEFAULT_STATE = Path(os.environ.get("FISSION_REPIPE_STATE",
                                     Path.home() / ".cache" / "fission-repipe"))
 
@@ -147,7 +150,7 @@ def cmd_round(a):
 def cmd_gate(a):
     rd = round_dir(a.round)
     obs = read_jsonl(rd / "observations.jsonl")
-    identity = gate_mod.build_identity(a.cli, REPO)
+    identity = gate_mod.build_identity(a.cli, a.fission_repo)
     if identity["git_dirty"] and not a.allow_dirty:
         raise SystemExit("crates/ or Cargo.lock has uncommitted changes: the gate must run on a "
                          "pinned build (pass --allow-dirty to record it anyway)")
@@ -238,7 +241,7 @@ def cmd_needs(a):
         if a.write and new_status != m["status"]:
             m["status"] = new_status
             if new_status == "closed":
-                m["closed_at"] = gate_mod.build_identity(a.cli, REPO)
+                m["closed_at"] = gate_mod.build_identity(a.cli, a.fission_repo)
             needs_mod.write(NEEDS, m, n["body"])
         if a.need and state != "flipped":
             rc = 1
@@ -258,7 +261,10 @@ def cmd_brief(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--cli", type=Path, default=DEFAULT_CLI)
+    ap.add_argument("--fission-repo", type=Path, default=DEFAULT_FISSION,
+                    help="the Fission checkout under test (default: $FISSION_REPO or ./Fission)")
+    ap.add_argument("--cli", type=Path, default=None,
+                    help="default: <fission-repo>/target/release/fission_cli")
     sub = ap.add_subparsers(dest="cmd", required=True)
     pf = sub.add_parser("preflight")
     pf.add_argument("--model", choices=tester_mod.MODEL_ALIASES, default=tester_mod.TESTER_MODEL,
@@ -300,7 +306,8 @@ def main(argv=None):
     b = sub.add_parser("brief")
     b.add_argument("--need", required=True)
     a = ap.parse_args(argv)
-    a.cli = a.cli.resolve()
+    a.fission_repo = a.fission_repo.resolve()
+    a.cli = (a.cli or a.fission_repo / "target" / "release" / "fission_cli").resolve()
     return {"preflight": cmd_preflight, "targets-check": cmd_targets_check, "round": cmd_round,
             "gate": cmd_gate, "cluster": cmd_cluster, "report": cmd_report, "needs": cmd_needs,
             "brief": cmd_brief}[a.cmd](a)

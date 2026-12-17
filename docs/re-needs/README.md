@@ -1,12 +1,12 @@
 # RE-friction needs
 
-The durable backlog of the [RE-friction loop](../RE_FRICTION_LOOP.md): places
+The durable backlog of the [RE-friction loop](../re-friction-loop.md): places
 where `fission_cli` failed an agent reverse-engineering a binary, each one
 replayed by machine before it was filed here.
 
 - `<need_id>.md` -- one need: status, track, evidence tier, instances, both
   predicates and the advisory hypotheses. Written by
-  `scripts/repipe/repipe.py cluster`; edit the prose freely, but leave the front
+  `tools/repipe/repipe.py cluster`; edit the prose freely, but leave the front
   matter and the trailing `repipe-state` comment to the tools.
 - `probes/<need_id>.probe.json` / `.acceptance.json` -- the exact predicates the
   gate ran. The probe asserts the bad behaviour (passed when filed); the
@@ -21,6 +21,6 @@ replayed by machine before it was filed here.
 List and check them:
 
 ```bash
-python3 scripts/repipe/repipe.py needs list
-python3 scripts/repipe/repipe.py needs check
+python3 tools/repipe/repipe.py needs list
+python3 tools/repipe/repipe.py needs check
 ```

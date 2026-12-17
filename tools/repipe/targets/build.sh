@@ -14,7 +14,7 @@
 #   <base>.<opt>.<arch>  the build matrix: every program x {O0,O2,Os} x arch
 #
 # Requires zig (a cross C compiler; no new repository dependency) and
-# llvm-strip. Usage: scripts/repipe/targets/build.sh [--check]
+# llvm-strip. Usage: tools/repipe/targets/build.sh [--check]
 #   --check  rebuild into a temp dir and compare every entry with manifest.json
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"

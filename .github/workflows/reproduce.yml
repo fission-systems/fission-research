@@ -704,3 +704,19 @@ jobs:
             artifacts/assist-replay/*/solution.json
             artifacts/assist-replay/*/ibm/manifest.json
           if-no-files-found: ignore
+  re-friction-loop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      # Moved from Fission's Script Checks job with tools/repipe/ (ADR 0032):
+      # the same syntax checks and the same unit tests.
+      - name: Python and shell syntax
+        run: |
+          python3 -m py_compile tools/repipe/*.py
+          bash -n tools/repipe/targets/build.sh
+      - name: RE-friction loop gate and cluster tests
+        run: python3 -m unittest discover -s tools/repipe -p 'test_*.py'

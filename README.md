@@ -176,6 +176,7 @@ input dependencies; consult their individual contracts.
 |---|---|
 | [`experiments/`](experiments/) | Bounded experiments, fixtures, measured reports, source locks and reproduction instructions. |
 | [`tools/`](tools/) | Independent probes, importers, execution comparisons and capture checkers. |
+| [`tools/repipe/`](tools/repipe/) · [`docs/re-needs/`](docs/re-needs/README.md) | The RE-friction loop, moved from Fission: where `fission_cli` fails an agent, gated and filed as needs ([runbook](docs/re-friction-loop.md)). |
 | [`docs/`](docs/) | Semantic contracts, architecture, research status and handoff notes. |
 | [`specs/`](specs/) | Research specifications, including historical TOML probes alongside later text FSL examples. |
 | [`data/`](data/) | Structural inventories and historical pattern artifacts. |

@@ -87,7 +87,7 @@ def render_body(meta: dict, instances: list, probe: dict, acceptance: dict, hist
 TRACK_NOTES = {
     "tooling": ("A missing or broken capability of the CLI surface. Fix at the owning crate; "
                 "emitted pseudocode must not change. Done when the acceptance flips to PASS "
-                "(`scripts/repipe/repipe.py needs check --need <id>`) with all gates green."),
+                "(`tools/repipe/repipe.py needs check --need <id>`) with all gates green."),
     "quality": ("The emitted pseudocode is wrong or unreadable. AGENTS.md's Decompiler Quality "
                 "Loop applies in full: a measured row anchor, an ADR 0006 change proposal, the "
                 "owner-native invariant, and a before/after FreshBench run. A flipped acceptance "
