@@ -65,7 +65,7 @@ binding instead. Dominating definitions must be compared across register views,
 so a wider or narrower alias of the same register family also counts.
 ```
 
-ISA-agnostic check ([ADR 0009](../adr/0009-isa-agnostic-semantic-rules.md)):
+ISA-agnostic check ([ADR 0009](https://github.com/fission-systems/Fission/blob/6f55e5c85a300022d37ca141b32963d7b4569b59/docs/adr/0009-isa-agnostic-semantic-rules.md)):
 
 - [x] The production condition is a def-use/dominance rule, not a function,
       address, binary, compiler, or ISA guard.

@@ -58,7 +58,7 @@ inventing a conflicting scalar typedef or duplicate guessed prototype.
 Reused register names and conflicting declarations remain untouched.
 ```
 
-ISA-agnostic check ([ADR 0009](../adr/0009-isa-agnostic-semantic-rules.md)):
+ISA-agnostic check ([ADR 0009](https://github.com/fission-systems/Fission/blob/6f55e5c85a300022d37ca141b32963d7b4569b59/docs/adr/0009-isa-agnostic-semantic-rules.md)):
 
 - [x] Production condition is not gated on a calling-convention or ISA enum.
 - [x] No ISA-specific data is needed; the pointer width comes from the function ABI width.

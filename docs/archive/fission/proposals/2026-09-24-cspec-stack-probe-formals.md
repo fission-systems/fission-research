@@ -49,7 +49,7 @@ parameter sequence. Keep this rule driven by normalized cspec target facts;
 do not name a function, address, binary, or compiler tuple in production code.
 ```
 
-ISA-agnostic check ([ADR 0009](../adr/0009-isa-agnostic-semantic-rules.md)):
+ISA-agnostic check ([ADR 0009](https://github.com/fission-systems/Fission/blob/6f55e5c85a300022d37ca141b32963d7b4569b59/docs/adr/0009-isa-agnostic-semantic-rules.md)):
 
 - [x] Production conditions use active cspec helper-target facts rather than an ISA enum or function-name allowlist.
 - [x] ISA-specific helper coverage remains in cspec; no duplicate parameter-inference core is proposed.

@@ -8,7 +8,7 @@ rows (133/166 retained). Mean GED decreases from 33.675 to 33.620833333333;
 mean type and byte scores increase. The full regression report records every
 changed scored row, external partial losses, bounded execution coverage,
 determinism, artifact hashes and the 1,759 passing tests:
-[measured regression report](../reports/2026-10-05-ssa-value-emission.md).
+[measured regression report](https://github.com/fission-systems/Fission/blob/6f55e5c85a300022d37ca141b32963d7b4569b59/docs/reports/2026-10-05-ssa-value-emission.md).
 
 The sections below retain the pre-implementation proposal and chronological
 candidate investigation. Their interim admission restrictions and failed

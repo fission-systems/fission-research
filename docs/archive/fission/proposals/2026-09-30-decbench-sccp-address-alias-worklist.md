@@ -49,7 +49,7 @@ including cycles and multiple definitions, rather than recursively re-expanding
 the same expression and definition subgraphs for each variable.
 ```
 
-ISA-agnostic check ([ADR 0009](../adr/0009-isa-agnostic-semantic-rules.md)):
+ISA-agnostic check ([ADR 0009](https://github.com/fission-systems/Fission/blob/6f55e5c85a300022d37ca141b32963d7b4569b59/docs/adr/0009-isa-agnostic-semantic-rules.md)):
 
 - [x] Production condition is not gated on an ISA, calling convention, address, or function name.
 - [x] The rule is expressed over HIR variable definitions and local-address expressions.

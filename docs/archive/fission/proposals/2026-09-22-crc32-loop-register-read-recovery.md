@@ -95,7 +95,7 @@ first. The loop-carried proof remains responsible for naming the update and
 for reads that genuinely cross a block/iteration boundary.
 ```
 
-ISA-agnostic check ([ADR 0009](../adr/0009-isa-agnostic-semantic-rules.md)):
+ISA-agnostic check ([ADR 0009](https://github.com/fission-systems/Fission/blob/6f55e5c85a300022d37ca141b32963d7b4569b59/docs/adr/0009-isa-agnostic-semantic-rules.md)):
 
 - [x] Production condition is based on CFG/reaching-definition order and
       register alias coverage, not a function, address, binary, compiler, or

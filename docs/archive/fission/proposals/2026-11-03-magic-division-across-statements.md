@@ -1,6 +1,6 @@
 # Constant division recovered across a coalesced statement chain
 
-Filled per [ADR 0006](../adr/0006-decompiler-quality-change-gate.md), before the
+Filled per [ADR 0006](https://github.com/fission-systems/Fission/blob/6f55e5c85a300022d37ca141b32963d7b4569b59/docs/adr/0006-decompiler-quality-change-gate.md), before the
 implementation. Measured numbers in section 1 are the baseline; the result is in
 section 8, filled after the remeasure.
 
@@ -77,7 +77,7 @@ emits a sign extension as `cast<u32>`); the idiom decides: a sign-correction ter
 means signed, a bare shift means unsigned. Operand identity between the multiply
 and the sign mask is structural equality of the resolved operand.
 
-ISA-agnostic check ([ADR 0009](../adr/0009-isa-agnostic-semantic-rules.md)):
+ISA-agnostic check ([ADR 0009](https://github.com/fission-systems/Fission/blob/6f55e5c85a300022d37ca141b32963d7b4569b59/docs/adr/0009-isa-agnostic-semantic-rules.md)):
 
 - [x] No ISA / calling-convention gate. The rule reads only expression structure,
       widths from the binding table, and local def-use order.

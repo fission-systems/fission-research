@@ -12,7 +12,7 @@ Public input: Reversing-ELF `crackme4`, pinned commit
 The candidate was recovered from Fission strings/context, callgraph and disasm
 only, without reading source or a published solution. The encoded stack bytes
 are transformed by a byte XOR loop before comparison. See
-[the walkthrough](../CRACKME_WORKFLOW.md) for the evidence and reproducible steps.
+[the walkthrough](https://github.com/fission-systems/Fission/blob/6f55e5c85a300022d37ca141b32963d7b4569b59/docs/CRACKME_WORKFLOW.md) for the evidence and reproducible steps.
 
 - #198: baseline sandbox reaches a guest FS:0x28 read and fails with an unmapped
   RAM page. Linux HLE bypasses libc setup without supplying its guard state.

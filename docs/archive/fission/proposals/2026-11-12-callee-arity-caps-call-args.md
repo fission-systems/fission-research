@@ -1,7 +1,7 @@
 # Proposal: a callee's proven parameter count caps the arguments at its call sites
 
 Status: implemented; results below. Filled from
-[`docs/templates/DECOMPILER_CHANGE_PROPOSAL.md`](../templates/DECOMPILER_CHANGE_PROPOSAL.md).
+[`docs/templates/DECOMPILER_CHANGE_PROPOSAL.md`](https://github.com/fission-systems/Fission/blob/6f55e5c85a300022d37ca141b32963d7b4569b59/docs/templates/DECOMPILER_CHANGE_PROPOSAL.md).
 
 ## 1. Baseline Row Anchor
 

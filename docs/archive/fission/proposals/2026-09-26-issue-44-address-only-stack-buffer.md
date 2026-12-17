@@ -38,7 +38,7 @@ Generalized rule:
 
 When entry analysis proves one finite fixed stack frame, a CFG dataflow analysis proves each relevant stack-base coordinate (all joins must agree after accounting for proven call-return effects), and an escaped frame-derived address is not already covered by fixed memory accesses, represent the proven frame bytes with one opaque backing object. Identify escapes at ABI integer argument registers, stored pointer values, returns, and explicit call operands; do not treat a frame-base setup or a callee-saved register spill as an escaped local pointer. Route every in-frame stack read and write through the same object using byte offsets, and express escaped pointers as offsets into it. Normalize a same-instruction return-address push only when the p-code has the matching stack store and the ABI is known caller-clean; if a stack adjustment, call cleanup, or join makes a relevant coordinate unknown, do not create the backing object. Keep incoming arguments, caller home slots and addresses outside the proven frame under their existing owners; outgoing argument slots inside the frame share the backing object. This is a conservative alias-preserving representation; it does not claim to recover the source-level buffer's exact C extent.
 
-ISA-agnostic check ([ADR 0009](../adr/0009-isa-agnostic-semantic-rules.md)):
+ISA-agnostic check ([ADR 0009](https://github.com/fission-systems/Fission/blob/6f55e5c85a300022d37ca141b32963d7b4569b59/docs/adr/0009-isa-agnostic-semantic-rules.md)):
 
 - [x] The rule is about a proven stack region and alias identity, not a function, address, or mnemonic.
 - [x] ISA-specific stack-base and frame-layout facts remain in the existing ABI/register-namer and entry-layout model.

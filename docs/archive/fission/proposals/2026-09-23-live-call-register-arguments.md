@@ -55,7 +55,7 @@ conservatively: any unknown summary makes the merged effect unknown; known
 write sets are unioned.
 ```
 
-ISA-agnostic check ([ADR 0009](../adr/0009-isa-agnostic-semantic-rules.md)):
+ISA-agnostic check ([ADR 0009](https://github.com/fission-systems/Fission/blob/6f55e5c85a300022d37ca141b32963d7b4569b59/docs/adr/0009-isa-agnostic-semantic-rules.md)):
 
 - [x] The rule uses ABI argument-slot indices, not register names or ISA enums.
 - [x] ABI-specific register families are resolved through `RegisterNamer` and cspec.

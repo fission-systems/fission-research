@@ -1,7 +1,7 @@
 # Proposal: the stack-protector check is removed in every form it is laid out in
 
 Status: implemented; results below. Filled from
-[`docs/templates/DECOMPILER_CHANGE_PROPOSAL.md`](../templates/DECOMPILER_CHANGE_PROPOSAL.md).
+[`docs/templates/DECOMPILER_CHANGE_PROPOSAL.md`](https://github.com/fission-systems/Fission/blob/6f55e5c85a300022d37ca141b32963d7b4569b59/docs/templates/DECOMPILER_CHANGE_PROPOSAL.md).
 Stacked on
 [`2026-11-16-tail-dup-straight-line-tails.md`](2026-11-16-tail-dup-straight-line-tails.md),
 whose "Not fixed" list this closes the first item of.

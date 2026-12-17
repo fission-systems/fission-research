@@ -61,7 +61,7 @@ reuse the wider seed's carrier through the register-alias projection contract;
 do not invent an unrelated lane variable.
 ```
 
-ISA-agnostic check ([ADR 0009](../adr/0009-isa-agnostic-semantic-rules.md)):
+ISA-agnostic check ([ADR 0009](https://github.com/fission-systems/Fission/blob/6f55e5c85a300022d37ca141b32963d7b4569b59/docs/adr/0009-isa-agnostic-semantic-rules.md)):
 
 - [x] Production condition is based on loop proof, def-use, ABI-slot ownership, and register alias facts rather than a binary/function/address guard.
 - [x] ISA-specific storage facts remain in the register namer/calling-convention model.

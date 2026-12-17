@@ -1,7 +1,7 @@
 # A call's result is the value a `ret` after it returns
 
 Date: 2026-11-19. Status: **implemented and measured** -- see section 5.
-Filled from [`docs/templates/DECOMPILER_CHANGE_PROPOSAL.md`](../templates/DECOMPILER_CHANGE_PROPOSAL.md).
+Filled from [`docs/templates/DECOMPILER_CHANGE_PROPOSAL.md`](https://github.com/fission-systems/Fission/blob/6f55e5c85a300022d37ca141b32963d7b4569b59/docs/templates/DECOMPILER_CHANGE_PROPOSAL.md).
 
 ## 1. Baseline Row Anchor
 

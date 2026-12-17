@@ -48,7 +48,7 @@ represented u64 bit is in range, so use `u64::MAX`; do not shift a u64 by the
 declared width or truncate a wider multiply to a narrower mask.
 ```
 
-ISA-agnostic check ([ADR 0009](../adr/0009-isa-agnostic-semantic-rules.md)):
+ISA-agnostic check ([ADR 0009](https://github.com/fission-systems/Fission/blob/6f55e5c85a300022d37ca141b32963d7b4569b59/docs/adr/0009-isa-agnostic-semantic-rules.md)):
 
 - [x] The condition is based on the integer operation width, not an ISA, calling convention, or row identity.
 - [x] No architecture-specific control-structure rule is involved.

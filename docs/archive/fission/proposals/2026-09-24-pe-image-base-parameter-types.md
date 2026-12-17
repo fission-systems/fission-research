@@ -54,7 +54,7 @@ propagation then carries one stable pointer contract without a binary- or
 address-specific inference rule.
 ```
 
-ISA-agnostic check ([ADR 0009](../adr/0009-isa-agnostic-semantic-rules.md)):
+ISA-agnostic check ([ADR 0009](https://github.com/fission-systems/Fission/blob/6f55e5c85a300022d37ca141b32963d7b4569b59/docs/adr/0009-isa-agnostic-semantic-rules.md)):
 
 - [x] Production conditions depend only on declared pointee width versus recovered access width.
 - [x] No ISA-specific control-structure or type-inference rule is added.

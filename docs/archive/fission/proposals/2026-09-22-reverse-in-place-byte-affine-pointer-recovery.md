@@ -64,7 +64,7 @@ the pointee size, normalize the complete affine tree in bytes first and only
 then expose an element index or PtrOffset with the equivalent byte offset.
 ```
 
-ISA-agnostic check ([ADR 0009](../adr/0009-isa-agnostic-semantic-rules.md)):
+ISA-agnostic check ([ADR 0009](https://github.com/fission-systems/Fission/blob/6f55e5c85a300022d37ca141b32963d7b4569b59/docs/adr/0009-isa-agnostic-semantic-rules.md)):
 
 - [x] Production condition is not gated only on an ISA, calling convention,
       function, address, binary, or compiler tuple.
